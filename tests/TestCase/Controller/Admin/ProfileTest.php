@@ -31,6 +31,7 @@ class ProfileTest extends TestCase
         $this->get('/admin/users/profile');
         $this->assertResponseOk();
         $this->assertResponseContains('name="first_name"');
+        $this->assertResponseContains('name="_method" value="PUT"');
         $this->assertResponseContains('name="avatar_file"');
         $this->assertResponseContains('/users/avatar');
         $this->assertResponseContains('href="/admin/users/profile"');
@@ -59,6 +60,21 @@ class ProfileTest extends TestCase
         $user = $this->getTableLocator()->get('BusinessUsers.Users')->get(self::USER_ID);
         self::assertSame('Updated', $user->get('first_name'));
         self::assertSame('Name', $user->get('last_name'));
+        self::assertSame('business-user@example.com', $user->get('email'));
+        self::assertSame('user', $user->get('role'));
+        self::assertFalse((bool)$user->get('is_superuser'));
+    }
+
+    public function testProfileFormPutUpdatesOnlyOwnAllowedFields(): void
+    {
+        $this->put('/admin/users/profile', [
+            'first_name' => 'Updated', 'last_name' => 'Via form',
+            'email' => 'attacker@example.com', 'role' => 'admin', 'is_superuser' => 1,
+        ]);
+        $this->assertRedirectContains('/admin/users/profile');
+        $user = $this->getTableLocator()->get('BusinessUsers.Users')->get(self::USER_ID);
+        self::assertSame('Updated', $user->get('first_name'));
+        self::assertSame('Via form', $user->get('last_name'));
         self::assertSame('business-user@example.com', $user->get('email'));
         self::assertSame('user', $user->get('role'));
         self::assertFalse((bool)$user->get('is_superuser'));

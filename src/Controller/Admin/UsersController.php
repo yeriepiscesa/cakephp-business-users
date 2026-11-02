@@ -29,13 +29,13 @@ class UsersController extends BaseUsersController
 {
     public function profile($id = null)
     {
-        $this->getRequest()->allowMethod(['get', 'post']);
+        $this->getRequest()->allowMethod(['get', 'post', 'put', 'patch']);
         $identity = $this->getRequest()->getAttribute('identity');
         $userId = $identity?->getIdentifier();
         if (!$userId || ($id !== null && (string)$id !== (string)$userId)) {
             throw new \Cake\Http\Exception\ForbiddenException();
         }
-        if (!$this->getRequest()->is('post')) {
+        if (!$this->getRequest()->is(['post', 'put', 'patch'])) {
             return parent::profile($userId);
         }
 
