@@ -84,6 +84,37 @@ class TenantsTable extends Table
         ]);
     }
 
+    /** Save the tenant and explicitly removed children as one transaction. */
+    public function saveWorkspace(\Cake\Datasource\EntityInterface $entity, array $options = [])
+    {
+        return $this->getConnection()->transactional(function () use ($entity, $options) {
+            foreach ((array)$entity->get('_workspace_deletions') as $alias => $ids) {
+                if (!in_array($alias, ['Groups', 'Roles'], true) || !$ids || $entity->isNew()) {
+                    continue;
+                }
+                $table = $this->getAssociation($alias)->getTarget();
+                $children = $table->find()->where([
+                    'id IN' => $ids,
+                    'business_users_tenant_id' => $entity->get('id'),
+                ])->all()->toList();
+                if (count($children) !== count($ids)) {
+                    $entity->setError('_workspace_deletions', [__('An item could not be deleted.')]);
+
+                    return false;
+                }
+                foreach ($children as $child) {
+                    if (!$table->delete($child, ['atomic' => false])) {
+                        $entity->setError('_workspace_deletions', [__('An item could not be deleted.')]);
+
+                        return false;
+                    }
+                }
+            }
+
+            return $this->save($entity, ['atomic' => false] + $options);
+        });
+    }
+
     /**
      * Default validation rules.
      *

@@ -4,6 +4,8 @@
  * @var \BusinessUsers\Model\Entity\Tenant $tenant
  */
 
+$this->set('devScripts', ['resources/js/admin/form.js']);
+$this->set('prodScripts', ['admin/form.js']);
 $this->element('Uikit.page_header', ['title' => __('Edit Tenant')]);
 ?>
 
@@ -59,6 +61,8 @@ $this->element('Uikit.page_header', ['title' => __('Edit Tenant')]);
             </div>
         </div>
     </div>
+
+    <?= $this->element('tenant_workspace_repeaters', ['tenant' => $tenant]) ?>
 
     <?= $this->element('Uikit.crud_buttons', ['type' => 'form', 'entity' => $tenant, 'options' => ['showDelete' => true]]) ?>
 <?= $this->Form->end() ?>
