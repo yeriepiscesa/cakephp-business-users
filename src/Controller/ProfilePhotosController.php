@@ -102,6 +102,39 @@ class ProfilePhotosController extends AppController
         return $this->redirect($returnUrl);
     }
 
+    public function remove(): Response
+    {
+        $this->getRequest()->allowMethod('post');
+        $identity = $this->getRequest()->getAttribute('identity');
+        $userId = (string)($identity['id'] ?? '');
+        if ($userId === '') {
+            throw new ForbiddenException();
+        }
+
+        $returnUrl = ['plugin' => 'CakeDC/Users', 'prefix' => false, 'controller' => 'Users', 'action' => 'profile'];
+        if ($this->getRequest()->getData('return_to') === 'admin') {
+            $returnUrl = ['plugin' => 'BusinessUsers', 'prefix' => 'Admin', 'controller' => 'Users', 'action' => 'profile'];
+        }
+
+        $users = $this->fetchTable('CakeDC/Users.Users');
+        $user = $users->get($userId);
+        $previous = (string)$user->get('avatar_path');
+        $user->set('avatar_path', null);
+        if (!$users->save($user)) {
+            $this->Flash->error(__('Could not remove the profile photo.'));
+
+            return $this->redirect($returnUrl);
+        }
+
+        if (preg_match('/^[a-f0-9]{32}\.(?:jpg|png|webp)$/', $previous)) {
+            $directory = ROOT . DS . 'data-files' . DS . 'BusinessUsers' . DS . 'avatars';
+            @unlink($directory . DS . $previous);
+        }
+        $this->Flash->success(__('Profile photo removed.'));
+
+        return $this->redirect($returnUrl);
+    }
+
     public function view(string $id): Response
     {
         $this->getRequest()->allowMethod('get');

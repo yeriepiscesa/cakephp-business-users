@@ -90,6 +90,7 @@ class BusinessUsersPlugin extends BasePlugin
         // Public CakeDC/Users routes (dashed URLs)
         $routes->scope('/', function (RouteBuilder $builder): void {
             $builder->post('/users/avatar', ['controller' => 'ProfilePhotos', 'action' => 'upload', 'plugin' => 'BusinessUsers']);
+            $builder->post('/users/avatar/remove', ['controller' => 'ProfilePhotos', 'action' => 'remove', 'plugin' => 'BusinessUsers']);
             $builder->get('/users/avatar/{id}', ['controller' => 'ProfilePhotos', 'action' => 'view', 'plugin' => 'BusinessUsers'])
                 ->setPatterns(['id' => '[0-9a-fA-F-]{36}'])
                 ->setPass(['id']);

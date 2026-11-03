@@ -54,7 +54,7 @@ return [
             'prefix' => false,
             'plugin' => 'BusinessUsers',
             'controller' => 'ProfilePhotos',
-            'action' => ['upload', 'view'],
+            'action' => ['upload', 'view', 'remove'],
         ],
         [
             'role' => '*',

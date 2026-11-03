@@ -36,7 +36,7 @@ class ProfileTest extends TestCase
         $this->assertResponseContains('/users/avatar');
         $this->assertResponseContains('href="/admin/users/profile"');
         $this->assertResponseContains('<h4 class="admin-user-name uk-margin-remove"><a href="/admin/users/profile">');
-        $this->assertResponseContains(':style="containerStyle" class="uk-margin-auto"');
+        $this->assertResponseContains('x-show="selectedFile"');
         $this->assertResponseContains('&quot;width&quot;:180');
     }
 
@@ -91,5 +91,26 @@ class ProfileTest extends TestCase
         $this->post('/users/avatar', ['return_to' => 'admin']);
         $this->assertRedirectContains('/admin/users/profile');
         $this->assertFlashMessage('Please select an image to upload.');
+    }
+    public function testRemovePhotoOnlyChangesSignedInUser(): void
+    {
+        $users = $this->getTableLocator()->get('BusinessUsers.Users');
+        $user = $users->get(self::USER_ID);
+        $user->set('avatar_path', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.jpg');
+        self::assertNotFalse($users->save($user));
+
+        $this->post('/users/avatar/remove', [
+            'return_to' => 'admin',
+            'id' => '22222222-2222-2222-2222-222222222222',
+        ]);
+
+        $this->assertRedirectContains('/admin/users/profile');
+        self::assertNull($users->get(self::USER_ID)->get('avatar_path'));
+    }
+
+    public function testRemovePhotoRejectsGet(): void
+    {
+        $this->get('/users/avatar/remove');
+        $this->assertResponseCode(404);
     }
 }
