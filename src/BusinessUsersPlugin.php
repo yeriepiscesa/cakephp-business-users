@@ -3,12 +3,14 @@ declare(strict_types=1);
 
 namespace BusinessUsers;
 
-use BusinessUsers\Controller\Admin\UsersController;
 use BusinessUsers\Application\Port\PlatformUserRepositoryInterface;
 use BusinessUsers\Application\Port\UserRoleProviderInterface;
 use BusinessUsers\Application\UseCase\UpdateUserRole\UpdateUserRoleUseCase;
+use BusinessUsers\Controller\Admin\UsersController;
+use BusinessUsers\Domain\Repository\GroupRoleMembershipReader;
 use BusinessUsers\Domain\Repository\TenantUserRepositoryInterface;
 use BusinessUsers\Infrastructure\Adapter\EnumUserRoleProvider;
+use BusinessUsers\Infrastructure\Repository\OrmGroupRoleMembershipReader;
 use BusinessUsers\Infrastructure\Repository\OrmPlatformUserRepository;
 use BusinessUsers\Infrastructure\Repository\OrmTenantUserRepository;
 use Cake\Console\CommandCollection;
@@ -16,6 +18,7 @@ use Cake\Core\BasePlugin;
 use Cake\Core\Configure;
 use Cake\Core\ContainerInterface;
 use Cake\Core\PluginApplicationInterface;
+use Cake\Datasource\ConnectionManager;
 use Cake\Http\MiddlewareQueue;
 use Cake\Http\ServerRequest;
 use Cake\ORM\TableRegistry;
@@ -181,6 +184,12 @@ class BusinessUsersPlugin extends BasePlugin
 
         // TenantUserRepository: membership lookup for cross-plugin consumers.
         $container->addShared(TenantUserRepositoryInterface::class, OrmTenantUserRepository::class);
+        $container->addShared(
+            GroupRoleMembershipReader::class,
+            static fn(): GroupRoleMembershipReader => new OrmGroupRoleMembershipReader(
+                ConnectionManager::get('default'),
+            ),
+        );
 
         // UpdateUserRole use case (injected into BusinessUsers\Controller\Admin\UsersController).
         $container->addShared(UpdateUserRoleUseCase::class)
