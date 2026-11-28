@@ -125,6 +125,12 @@ class BusinessUsersPlugin extends BasePlugin
             function (RouteBuilder $builder): void {
                 $builder->setExtensions(['json']);
 
+                $builder->get(
+                    '/tenants/{tenantId}/roles/enums',
+                    ['controller' => 'Roles', 'action' => 'tenantEnums'],
+                    'businessUsersTenantRoleEnums',
+                )->setPatterns(['tenantId' => '[1-9][0-9]*']);
+
                 // GET /api/business-users/v1/roles/enums  (must be before /roles to avoid ambiguity)
                 $builder->get('/roles/enums', ['controller' => 'Roles', 'action' => 'enums']);
                 // GET /api/business-users/v1/roles

@@ -22,6 +22,23 @@ use BusinessUsers\Infrastructure\Repository\OrmRoleRepository;
  */
 class RolesController extends ApiController
 {
+    /** Require the managed decision for the explicitly tenant-scoped API entry. */
+    public function tenantEnums(): void
+    {
+        $request = $this->getRequest();
+        $result = $request->getAttribute('authorization')?->canResult(
+            $request->getAttribute('identity'),
+            'access',
+            $request,
+        );
+        if (!$result?->getStatus() || $result->getReason() !== 'menu_builder_allowed') {
+            $this->sendError(403, __d('menu_builder', 'Access denied.'), ['code' => 'menu_builder_access_denied']);
+
+            return;
+        }
+        $this->enums();
+    }
+
     /**
      * GET /api/business-users/v1/roles
      *
