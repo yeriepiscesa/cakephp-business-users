@@ -177,6 +177,10 @@ cp -i plugins/Uikit/templates/examples/users/auth/CakeDC/Users/Users/login.php t
 
 Template ini memakai layout `Uikit.landing`. Pastikan plugin `Uikit` dan `CakeVite` aktif serta asset Uikit sudah dibangun ke direktori host yang dikonfigurasi. Contoh halaman autentikasi lain tersedia di folder `templates/examples/users/auth/` plugin Uikit dan dapat dipasang dengan pola yang sama.
 
+### Tenant role enum reference
+
+`GET /api/business-users/v1/tenants/{tenantId}/roles/enums` returns global role enum definitions after the MenuBuilder bridge verifies the selected tenant membership and scoped read grant. The provider manifest and binding live in BusinessUsers. The existing role and enum routes retain their CakeDC authorization rules.
+
 ### Konfigurasi CakeDC/Users & RBAC
 
 | File plugin | Isi |
