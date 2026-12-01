@@ -22,8 +22,6 @@ use Cake\Datasource\ConnectionManager;
 use Cake\Http\MiddlewareQueue;
 use Cake\Http\ServerRequest;
 use Cake\ORM\TableRegistry;
-use Cake\Routing\RouteBuilder;
-use Cake\Routing\Route\DashedRoute;
 
 /**
  * Plugin for BusinessUsers
@@ -58,87 +56,6 @@ class BusinessUsersPlugin extends BasePlugin
             ))));
             $app->addPlugin(\CakeDC\Users\Plugin::class);
         }
-    }
-
-    /**
-     * Add routes for the plugin.
-     *
-     * If your plugin has many routes and you would like to isolate them into a separate file,
-     * you can create `$plugin/config/routes.php` and delete this method.
-     *
-     * @param \Cake\Routing\RouteBuilder $routes The route builder to update.
-     * @return void
-     */
-    public function routes(RouteBuilder $routes): void
-    {
-        // Plugin frontend routes
-        $routes->plugin(
-            'BusinessUsers',
-            ['path' => '/business-users'],
-            function (RouteBuilder $builder) {
-                $builder->fallbacks();
-            }
-        );
-
-        // Plugin admin routes under /admin/business-users/*
-        $routes->scope(
-            '/admin/business-users',
-            ['plugin' => 'BusinessUsers', 'prefix' => 'Admin'],
-            function (RouteBuilder $builder): void {
-                $builder->setExtensions(['json', 'xml']);
-                $builder->fallbacks(DashedRoute::class);
-            }
-        );
-
-        // Public CakeDC/Users routes (dashed URLs)
-        $routes->scope('/', function (RouteBuilder $builder): void {
-            $builder->post('/users/avatar', ['controller' => 'ProfilePhotos', 'action' => 'upload', 'plugin' => 'BusinessUsers']);
-            $builder->post('/users/avatar/remove', ['controller' => 'ProfilePhotos', 'action' => 'remove', 'plugin' => 'BusinessUsers']);
-            $builder->get('/users/avatar/{id}', ['controller' => 'ProfilePhotos', 'action' => 'view', 'plugin' => 'BusinessUsers'])
-                ->setPatterns(['id' => '[0-9a-fA-F-]{36}'])
-                ->setPass(['id']);
-            $builder->connect('/users/register', ['controller' => 'Users', 'action' => 'register', 'plugin' => 'CakeDC/Users']);
-            $builder->connect('/users/login', ['controller' => 'Users', 'action' => 'login', 'plugin' => 'CakeDC/Users']);
-            $builder->connect('/users/logout', ['controller' => 'Users', 'action' => 'logout', 'plugin' => 'CakeDC/Users']);
-            $builder->connect('/users/request-reset-password', ['controller' => 'Users', 'action' => 'requestResetPassword', 'plugin' => 'CakeDC/Users']);
-            $builder->connect('/users/request-login-link', ['controller' => 'Users', 'action' => 'requestLoginLink', 'plugin' => 'CakeDC/Users']);
-        });
-
-        // CakeDC/Users admin wrapper at /admin/users/*
-        $routes->scope(
-            '/admin/users',
-            ['plugin' => 'BusinessUsers', 'prefix' => 'Admin', 'controller' => 'Users'],
-            function (RouteBuilder $builder): void {
-                $builder->setExtensions(['json', 'xml']);
-                $builder->connect('/change-password/{id}', ['action' => 'changePassword'], ['pass' => ['id']]);
-                $builder->connect('/reset-one-time-password-authenticator/{id}', ['action' => 'resetOneTimePasswordAuthenticator'], ['pass' => ['id']]);
-                $builder->connect('/update-role/{id}', ['action' => 'updateRole'], ['pass' => ['id']]);
-                $builder->connect('/', ['action' => 'index']);
-                $builder->connect('/{action}/*', []);
-            }
-        );
-
-        // REST API v1 routes under /api/business-users/v1/*
-        $routes->scope(
-            '/api/business-users/v1',
-            ['plugin' => 'BusinessUsers', 'prefix' => 'Api/V1'],
-            function (RouteBuilder $builder): void {
-                $builder->setExtensions(['json']);
-
-                $builder->get(
-                    '/tenants/{tenantId}/roles/enums',
-                    ['controller' => 'Roles', 'action' => 'tenantEnums'],
-                    'businessUsersTenantRoleEnums',
-                )->setPatterns(['tenantId' => '[1-9][0-9]*']);
-
-                // GET /api/business-users/v1/roles/enums  (must be before /roles to avoid ambiguity)
-                $builder->get('/roles/enums', ['controller' => 'Roles', 'action' => 'enums']);
-                // GET /api/business-users/v1/roles
-                $builder->get('/roles', ['controller' => 'Roles', 'action' => 'index']);
-            }
-        );
-
-        parent::routes($routes);
     }
 
     /**
