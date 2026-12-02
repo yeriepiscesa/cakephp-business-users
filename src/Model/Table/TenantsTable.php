@@ -34,6 +34,22 @@ use Cake\Validation\Validator;
  */
 class TenantsTable extends Table
 {
+    /** Apply a platform lifecycle transition without patching the tenant workspace or its children. */
+    public function changePlatformStatus(int $id, string $expected, string $status, string $actorId): void
+    {
+        $allowed = ['pending' => 'active', 'active' => 'suspended', 'suspended' => 'active'];
+        if (($allowed[$expected] ?? null) !== $status) {
+            throw new \Cake\Http\Exception\BadRequestException();
+        }
+        $changed = $this->updateAll(
+            ['status' => $status, 'modified_by' => $actorId, 'modified' => new \DateTimeImmutable()],
+            ['id' => $id, 'status' => $expected],
+        );
+        if ($changed !== 1) {
+            throw new \Cake\Http\Exception\ConflictException();
+        }
+    }
+
     /**
      * Initialize method
      *
