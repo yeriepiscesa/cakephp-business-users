@@ -15,7 +15,7 @@ final class OrmGroupRoleMembershipReader implements GroupRoleMembershipReader
     }
 
     /** Follow actual group membership and role links for the active subject. */
-    public function findActiveGroupRoles(string $userId, int $tenantId): array
+    public function findActiveGroupRoles(string $userId, int $tenantId, bool $lock = false): array
     {
         $rows = $this->db->execute(
             'SELECT tu.id, g.id AS group_id, r.id AS role_id FROM business_users_tenant_users tu '
@@ -26,7 +26,8 @@ final class OrmGroupRoleMembershipReader implements GroupRoleMembershipReader
             . 'JOIN business_users_group_roles gr ON gr.business_users_group_id = g.id '
             . 'JOIN business_users_roles r ON r.id = gr.business_users_role_id AND r.business_users_tenant_id = t.id '
             . 'WHERE tu.user_id = :user AND t.id = :tenant AND tu.status = :membership AND t.status = :status '
-            . 'AND u.active = 1 AND g.is_active = 1 AND r.is_active = 1 ORDER BY g.id, r.id',
+            . 'AND u.active = 1 AND g.is_active = 1 AND r.is_active = 1 ORDER BY g.id, r.id'
+            . ($lock ? ' FOR SHARE' : ''),
             ['user' => $userId, 'tenant' => $tenantId, 'membership' => 'active', 'status' => 'active'],
         )->fetchAll('assoc');
 

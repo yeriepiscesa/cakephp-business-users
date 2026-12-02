@@ -8,6 +8,6 @@ return [
     'businessusers.tenant_role_enums' => [
         'actions' => ['read' => $readReference],
         'requests' => ['GET:tenantenums' => 'can_read'],
-        'managed' => ['read' => ['check' => $readReference]],
+        'managed' => ['read' => ['check' => $readReference, 'delegable' => ['business_users_tenant_role_enums:can_read']]],
     ],
 ];
