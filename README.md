@@ -168,14 +168,14 @@ Form login bawaan CakeDC/Users mengirim field `username`. Karena itu, `Auth.Auth
 
 Template login kustom sebaiknya membaca `Auth.Authenticators.Form.fields.username` untuk nama input identity, seperti contoh login di plugin Uikit. Mengubah konfigurasi menjadi `email` tanpa mengganti nama input template menyebabkan pesan "Username or password is incorrect" walaupun akun aktif dan password benar.
 
-Theme `BusinessUsers.theme` mengatur halaman admin BusinessUsers. Untuk halaman login CakeDC/Users, pasang contoh template Uikit sebagai override di host (tanpa menimpa kustomisasi yang sudah ada):
+Theme `BusinessUsers.theme` mengatur halaman admin BusinessUsers. Uikit memilih template autentikasi CakeDC/Users secara otomatis untuk action yang didukung, kecuali controller memilih theme atau template eksplisit. Untuk mengubah template login, salin sebagai override di host tanpa menimpa kustomisasi yang sudah ada:
 
 ```bash
 mkdir -p templates/plugin/CakeDC/Users/Users
 cp -i plugins/Uikit/templates/examples/users/auth/CakeDC/Users/Users/login.php templates/plugin/CakeDC/Users/Users/login.php
 ```
 
-Template ini memakai layout `Uikit.landing`. Pastikan plugin `Uikit` dan `CakeVite` aktif serta asset Uikit sudah dibangun ke direktori host yang dikonfigurasi. Contoh halaman autentikasi lain tersedia di folder `templates/examples/users/auth/` plugin Uikit dan dapat dipasang dengan pola yang sama.
+Template ini memakai layout `Uikit.auth`. Pastikan plugin `Uikit` dan `CakeVite` aktif serta asset Uikit sudah dibangun ke direktori host yang dikonfigurasi. Contoh halaman autentikasi lain tersedia di folder `templates/examples/users/auth/` plugin Uikit dan dapat di-override dengan pola yang sama.
 
 ### Tenant role enum reference
 
