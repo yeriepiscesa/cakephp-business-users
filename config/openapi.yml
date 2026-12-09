@@ -1,0 +1,317 @@
+openapi: 3.0.3
+info:
+  title: BusinessUsers API
+  version: '1.0'
+  description: |
+    Sign in to the host before calling protected operations. The application checks
+    its existing permissions and tenant access for each operation.
+
+    Use .json or .xml on CrudConnect admin URLs to select the response format.
+    RestTester at /admin/rest-tester sends the host session and CSRF header.
+    Use a JSON payload for create and update requests in RestTester, with
+    either response suffix.
+
+    The three geographic lookups also return application/json on their original URLs.
+tags:
+  - name: Roles
+  - name: Admin CRUD API
+  - name: Admin lookups
+paths:
+  /api/business-users/v1/roles:
+    get:
+      tags: [Roles]
+      summary: List roles
+      parameters:
+        - name: tenant_id
+          in: query
+          schema: {type: integer, minimum: 1}
+        - name: is_active
+          in: query
+          schema: {type: integer, enum: [0, 1]}
+        - $ref: '#/components/parameters/Page'
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 100, default: 20}
+      responses:
+        '200':
+          description: Page of roles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: {type: string, enum: [success]}
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: integer}
+                        tenant_id: {type: integer}
+                        name: {type: string}
+                        code: {type: string}
+                        level: {type: integer}
+                        description: {type: string, nullable: true}
+                        is_default: {type: boolean}
+                        is_active: {type: boolean}
+                        sort_order: {type: integer}
+                        canonical_code: {type: string, nullable: true}
+                        created_at: {type: string}
+                        modified_at: {type: string}
+                  meta:
+                    type: object
+                    properties:
+                      total: {type: integer}
+                      page: {type: integer}
+                      limit: {type: integer}
+                      pages: {type: integer}
+        '400': {$ref: '#/components/responses/InvalidRoleFilters'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /api/business-users/v1/roles/enums:
+    get:
+      tags: [Roles]
+      summary: List canonical role codes
+      responses:
+        '200': {$ref: '#/components/responses/RoleEnums'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /api/business-users/v1/tenants/{tenantId}/roles/enums:
+    get:
+      tags: [Roles]
+      summary: List canonical role codes through a tenant-scoped route
+      description: Requires MenuBuilder managed authorization for the tenant.
+      parameters:
+        - name: tenantId
+          in: path
+          required: true
+          schema: {type: integer, minimum: 1}
+      responses:
+        '200': {$ref: '#/components/responses/RoleEnums'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /admin/business-users/countries/lookup:
+    get:
+      tags: [Admin lookups]
+      summary: Look up countries
+      parameters: [{$ref: '#/components/parameters/Page'}, {$ref: '#/components/parameters/Search'}]
+      responses:
+        '200': {$ref: '#/components/responses/GeoLookup'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /admin/business-users/states/lookup:
+    get:
+      tags: [Admin lookups]
+      summary: Look up states
+      parameters: [{$ref: '#/components/parameters/Page'}, {$ref: '#/components/parameters/Search'}]
+      responses:
+        '200': {$ref: '#/components/responses/GeoLookup'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /admin/business-users/cities/lookup:
+    get:
+      tags: [Admin lookups]
+      summary: Look up cities
+      parameters: [{$ref: '#/components/parameters/Page'}, {$ref: '#/components/parameters/Search'}]
+      responses:
+        '200': {$ref: '#/components/responses/GeoLookup'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /admin/business-users/countries.{format}: &apiIndex
+    get:
+      tags: [Admin CRUD API]
+      summary: List records
+      parameters:
+        - {$ref: '#/components/parameters/AdminApiFormat'}
+        - {$ref: '#/components/parameters/Page'}
+        - {$ref: '#/components/parameters/Search'}
+      responses: &apiReadResponses
+        '200': {$ref: '#/components/responses/AdminApiResult'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /admin/business-users/countries/lookup.{format}: &apiLookup
+    get:
+      tags: [Admin CRUD API]
+      summary: Look up records
+      parameters:
+        - {$ref: '#/components/parameters/AdminApiFormat'}
+        - {$ref: '#/components/parameters/Page'}
+        - {$ref: '#/components/parameters/Search'}
+      responses: *apiReadResponses
+  /admin/business-users/countries/view/{id}.{format}: &apiView
+    parameters: &apiRecordParameters
+      - {$ref: '#/components/parameters/AdminRecordId'}
+      - {$ref: '#/components/parameters/AdminApiFormat'}
+    get:
+      tags: [Admin CRUD API]
+      summary: View a record
+      responses: &apiRecordResponses
+        <<: *apiReadResponses
+        '404': {$ref: '#/components/responses/AdminRecordNotFound'}
+  /admin/business-users/countries/add.{format}: &apiAdd
+    parameters: [{$ref: '#/components/parameters/AdminApiFormat'}]
+    post: &apiCreate
+      tags: [Admin CRUD API]
+      summary: Create a record
+      parameters: [{$ref: '#/components/parameters/ApiCsrfToken'}]
+      requestBody: {$ref: '#/components/requestBodies/AdminApiPayload'}
+      responses:
+        '201': {$ref: '#/components/responses/AdminApiResult'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '422': {$ref: '#/components/responses/AdminApiInvalidRecord'}
+    put: *apiCreate
+  /admin/business-users/countries/edit/{id}.{format}: &apiEdit
+    parameters: *apiRecordParameters
+    post: &apiUpdate
+      tags: [Admin CRUD API]
+      summary: Update a record
+      parameters: [{$ref: '#/components/parameters/ApiCsrfToken'}]
+      requestBody: {$ref: '#/components/requestBodies/AdminApiPayload'}
+      responses:
+        <<: *apiRecordResponses
+        '422': {$ref: '#/components/responses/AdminApiInvalidRecord'}
+    put: *apiUpdate
+    patch: *apiUpdate
+  /admin/business-users/countries/delete/{id}.{format}: &apiDelete
+    parameters: *apiRecordParameters
+    delete: &apiRemove
+      tags: [Admin CRUD API]
+      summary: Delete a record
+      parameters: [{$ref: '#/components/parameters/ApiCsrfToken'}]
+      responses:
+        <<: *apiRecordResponses
+        '400': {$ref: '#/components/responses/AdminApiResult'}
+    post: *apiRemove
+  /admin/business-users/states.{format}: *apiIndex
+  /admin/business-users/states/lookup.{format}: *apiLookup
+  /admin/business-users/states/view/{id}.{format}: *apiView
+  /admin/business-users/states/add.{format}: *apiAdd
+  /admin/business-users/states/edit/{id}.{format}: *apiEdit
+  /admin/business-users/states/delete/{id}.{format}: *apiDelete
+  /admin/business-users/cities.{format}: *apiIndex
+  /admin/business-users/cities/lookup.{format}: *apiLookup
+  /admin/business-users/cities/view/{id}.{format}: *apiView
+  /admin/business-users/cities/add.{format}: *apiAdd
+  /admin/business-users/cities/edit/{id}.{format}: *apiEdit
+  /admin/business-users/cities/delete/{id}.{format}: *apiDelete
+  /admin/business-users/groups.{format}: *apiIndex
+  /admin/business-users/groups/lookup.{format}: *apiLookup
+  /admin/business-users/groups/view/{id}.{format}: *apiView
+  /admin/business-users/groups/add.{format}: *apiAdd
+  /admin/business-users/groups/edit/{id}.{format}: *apiEdit
+  /admin/business-users/groups/delete/{id}.{format}: *apiDelete
+  /admin/business-users/modules.{format}: *apiIndex
+  /admin/business-users/modules/lookup.{format}: *apiLookup
+  /admin/business-users/modules/view/{id}.{format}: *apiView
+  /admin/business-users/modules/add.{format}: *apiAdd
+  /admin/business-users/modules/edit/{id}.{format}: *apiEdit
+  /admin/business-users/modules/delete/{id}.{format}: *apiDelete
+  /admin/business-users/permissions.{format}: *apiIndex
+  /admin/business-users/permissions/lookup.{format}: *apiLookup
+  /admin/business-users/permissions/view/{id}.{format}: *apiView
+  /admin/business-users/permissions/add.{format}: *apiAdd
+  /admin/business-users/permissions/edit/{id}.{format}: *apiEdit
+  /admin/business-users/permissions/delete/{id}.{format}: *apiDelete
+  /admin/business-users/roles.{format}: *apiIndex
+  /admin/business-users/roles/lookup.{format}: *apiLookup
+  /admin/business-users/roles/view/{id}.{format}: *apiView
+  /admin/business-users/roles/add.{format}: *apiAdd
+  /admin/business-users/roles/edit/{id}.{format}: *apiEdit
+  /admin/business-users/roles/delete/{id}.{format}: *apiDelete
+  /admin/business-users/tenants.{format}: *apiIndex
+  /admin/business-users/tenants/lookup.{format}: *apiLookup
+  /admin/business-users/tenants/view/{id}.{format}: *apiView
+  /admin/business-users/tenants/add.{format}: *apiAdd
+  /admin/business-users/tenants/edit/{id}.{format}: *apiEdit
+  /admin/business-users/tenants/delete/{id}.{format}: *apiDelete
+  /admin/business-users/tenant-users.{format}: *apiIndex
+  /admin/business-users/tenant-users/lookup.{format}: *apiLookup
+  /admin/business-users/tenant-users/view/{id}.{format}: *apiView
+  /admin/business-users/tenant-users/add.{format}: *apiAdd
+  /admin/business-users/tenant-users/edit/{id}.{format}: *apiEdit
+  /admin/business-users/tenant-users/delete/{id}.{format}: *apiDelete
+components:
+  parameters:
+    AdminApiFormat:
+      name: format
+      in: path
+      required: true
+      schema: {type: string, enum: [json, xml], default: json}
+    ApiCsrfToken:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      description: CSRF token from the signed-in host session. RestTester supplies this header.
+      schema: {type: string}
+    AdminRecordId:
+      name: id
+      in: path
+      required: true
+      schema: {type: integer}
+    Page:
+      name: page
+      in: query
+      schema: {type: integer, minimum: 1, default: 1}
+    Search:
+      name: search
+      in: query
+      schema: {type: string}
+  requestBodies:
+    AdminApiPayload:
+      description: Fields accepted by the corresponding admin form.
+      required: true
+      content:
+        application/json:
+          schema: {type: object, additionalProperties: true}
+  responses:
+    AdminApiResult:
+      description: CrudConnect result with success, data and pagination when applicable. The URL suffix selects the response type.
+      content:
+        application/json:
+          schema: {type: object, additionalProperties: true}
+        application/xml:
+          schema: {type: object, additionalProperties: true, xml: {name: response}}
+    AdminApiInvalidRecord:
+      description: The submitted record failed validation
+    AdminRecordNotFound:
+      description: The requested record could not be found
+    Forbidden:
+      description: Access denied by the host or the tenant policy
+    InvalidRoleFilters:
+      description: Invalid role filters
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status: {type: string, enum: [error]}
+              message: {type: string}
+    RoleEnums:
+      description: Canonical business roles and user roles
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status: {type: string, enum: [success]}
+              business_roles:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    code: {type: string}
+                    label: {type: string}
+                    level: {type: integer}
+                    tenant_type: {type: string}
+              user_roles:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    code: {type: string}
+                    label: {type: string}
+    GeoLookup:
+      description: Geographic lookup results for Tom Select
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              results: {type: array, items: {type: object}}
+              pagination:
+                type: object
+                properties:
+                  more: {type: boolean}

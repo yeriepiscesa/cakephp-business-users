@@ -648,8 +648,21 @@ Endpoint yang sudah ada:
 |-----|-----------|-----------|
 | `GET` | `/api/business-users/v1/roles` | Mengambil daftar role business users dengan filter `tenant_id`, `is_active`, `page`, `limit` |
 | `GET` | `/api/business-users/v1/roles/enums` | Mengambil daftar enum canonical untuk `BusinessRole` dan `UserRole` |
+| `GET` | `/api/business-users/v1/tenants/{tenantId}/roles/enums` | Mengambil enum role melalui route tenant yang memerlukan otorisasi MenuBuilder |
 
 Implementasi JSON response memakai native CakePHP `JsonView` melalui base controller API app, bukan `json_encode()` manual, agar DebugKit tetap dapat membaca payload view variables.
+
+Spesifikasi [OpenAPI BusinessUsers](config/openapi.yml) juga mencakup varian
+JSON/XML dari CRUD admin CrudConnect dan lookup yang mengirim `application/json`.
+Halaman dan form HTML tidak masuk spesifikasi. Dari RestTester (`/admin/rest-tester`), coba
+`GET /admin/business-users/groups.json` atau `GET /admin/business-users/groups.xml`.
+Akhiran URL memilih format respons. Untuk tambah dan edit di RestTester, kirim
+payload JSON untuk kedua format respons. RestTester mengirim sesi host dan
+token CSRF. URL tanpa akhiran tetap dapat dipakai untuk halaman dan form admin.
+Di host CakePHP Plugin Lab, jalankan `bin/cake apidoc business-users`
+atau `ddev exec bin/cake apidoc business-users` untuk menghasilkan
+`webroot/swagger-business-user.json`, lalu buka `/apidoc/business-users`.
+Jalankan perintah yang sama setelah memperbarui spesifikasi.
 
 ## Use Case Bisnis yang Tersedia
 

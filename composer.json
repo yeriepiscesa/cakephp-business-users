@@ -22,6 +22,7 @@
         "halaxa/json-machine": "^1.2"
     },
     "suggest": {
+        "cnizzardini/cakephp-swagger-bake": "Install in the host project to generate API documentation",
         "yeriepiscesa/cakephp-uikit": "Default admin theme and layout (configure via BusinessUsers.theme)"
     },
     "autoload": {
