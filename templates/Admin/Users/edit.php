@@ -50,7 +50,7 @@ $this->element('Uikit.page_header', ['title' => __d('cake_d_c/users', 'Edit User
     </div>
 
     <div class="uk-margin">
-        <?= $this->element('BusinessUsers.checkbox', ['field' => 'active', 'label' => __d('cake_d_c/users', 'Active')]) ?>
+        <?= $this->element('Uikit.checkbox', ['field' => 'active', 'label' => __d('cake_d_c/users', 'Active')]) ?>
     </div>
     <?= $this->element('Uikit.crud_buttons', [
         'type' => 'form',

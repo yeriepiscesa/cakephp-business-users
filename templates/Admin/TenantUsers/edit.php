@@ -56,7 +56,7 @@ $this->element('Uikit.page_header', ['title' => __('Edit Tenant User')]);
         </div>
         <div class="uk-width-1-1">
             <div class="uk-margin">
-                <?= $this->element('BusinessUsers.checkbox', ['field' => 'is_owner', 'label' => __('Tenant owner')]) ?>
+                <?= $this->element('Uikit.checkbox', ['field' => 'is_owner', 'label' => __('Tenant owner')]) ?>
             </div>
         </div>
         <div class="uk-width-1-1">

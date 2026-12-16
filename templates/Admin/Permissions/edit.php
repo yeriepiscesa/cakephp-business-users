@@ -51,7 +51,7 @@ $this->element('Uikit.page_header', ['title' => __('Edit Permission')]);
         </div>
         <div class="uk-width-1-4@m">
             <div class="uk-margin uk-margin-top">
-                <?= $this->element('BusinessUsers.checkbox', ['field' => 'is_active', 'label' => __('Active')]) ?>
+                <?= $this->element('Uikit.checkbox', ['field' => 'is_active', 'label' => __('Active')]) ?>
             </div>
         </div>
         <div class="uk-width-1-1">
