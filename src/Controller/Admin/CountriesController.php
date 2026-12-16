@@ -11,6 +11,8 @@ class CountriesController extends CrudController
 
     protected array $paginate = ['limit' => 25];
 
+    protected int $limitPerLookup = 50;
+
     public function initialize(): void
     {
         parent::initialize();

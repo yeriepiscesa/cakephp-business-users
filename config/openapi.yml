@@ -91,6 +91,7 @@ paths:
     get:
       tags: [Admin lookups]
       summary: Look up countries
+      description: Lists countries alphabetically with a default page size of 50. Use pagination.more to determine whether to request the next page.
       parameters: [{$ref: '#/components/parameters/Page'}, {$ref: '#/components/parameters/Search'}]
       responses:
         '200': {$ref: '#/components/responses/GeoLookup'}

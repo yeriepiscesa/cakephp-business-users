@@ -93,6 +93,7 @@ class CountriesTable extends Table
 
     public function findLookup(SelectQuery $query): SelectQuery
     {
-        return $query->select(['id', 'iso', 'nicename']);
+        return $query->select(['id', 'iso', 'nicename'])
+            ->orderBy(['Countries.nicename' => 'ASC', 'Countries.id' => 'ASC']);
     }
 }
