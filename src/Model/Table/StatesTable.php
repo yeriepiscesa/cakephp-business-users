@@ -105,6 +105,6 @@ class StatesTable extends Table
             'Countries' => [
                 'fields' => ['id', 'iso', 'nicename'],
             ],
-        ]);
+        ])->orderBy(['States.name' => 'ASC', 'States.id' => 'ASC']);
     }
 }

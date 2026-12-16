@@ -100,7 +100,14 @@ paths:
     get:
       tags: [Admin lookups]
       summary: Look up states
-      parameters: [{$ref: '#/components/parameters/Page'}, {$ref: '#/components/parameters/Search'}]
+      description: Lists states alphabetically with a default page size of 50.
+      parameters:
+        - {$ref: '#/components/parameters/Page'}
+        - {$ref: '#/components/parameters/Search'}
+        - name: country_id
+          in: query
+          description: Filter states by country ID.
+          schema: {type: integer, minimum: 1}
       responses:
         '200': {$ref: '#/components/responses/GeoLookup'}
         '403': {$ref: '#/components/responses/Forbidden'}
