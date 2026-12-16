@@ -10,7 +10,7 @@
  */
 
 $user = ${$tableAlias};
-$this->assign('title', h($user->email));
+$this->element('Uikit.page_header', ['title' => h($user->email)]);
 ?>
 
 <div class="uk-overflow-auto">
@@ -52,7 +52,7 @@ $this->assign('title', h($user->email));
     </table>
 </div>
 
-<?= $this->element('crud_buttons', [
+<?= $this->element('Uikit.crud_buttons', [
     'type' => 'view',
     'entity' => $user,
     'options' => [

@@ -9,7 +9,7 @@
  * @license MIT License (http://www.opensource.org/licenses/mit-license.php)
  */
 
-$this->assign('title', __d('cake_d_c/users', 'Add User'));
+$this->element('Uikit.page_header', ['title' => __d('cake_d_c/users', 'Add User')]);
 $user = ${$tableAlias};
 ?>
 
@@ -62,7 +62,7 @@ $user = ${$tableAlias};
         </label>
     </div>
 
-    <?= $this->element('crud_buttons', [
+    <?= $this->element('Uikit.crud_buttons', [
         'type' => 'form',
         'entity' => $user,
         'options' => [

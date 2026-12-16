@@ -4,7 +4,7 @@
  * @var \Cake\Datasource\EntityInterface $country
  */
 
-$this->assign('title', __('Country'));
+$this->element('Uikit.page_header', ['title' => __('Country')]);
 ?>
 
 <div class="uk-overflow-auto">
@@ -38,7 +38,7 @@ $this->assign('title', __('Country'));
     </table>
 </div>
 
-<?= $this->element('crud_buttons', [
+<?= $this->element('Uikit.crud_buttons', [
     'type' => 'view',
     'entity' => $country,
     'options' => [

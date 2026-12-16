@@ -12,7 +12,7 @@
 use Cake\Core\Configure;
 
 $user = ${$tableAlias};
-$this->assign('title', __d('cake_d_c/users', 'Edit User'));
+$this->element('Uikit.page_header', ['title' => __d('cake_d_c/users', 'Edit User')]);
 ?>
 
 <?= $this->Form->create($user, ['class' => 'uk-form-stacked']) ?>
@@ -55,7 +55,7 @@ $this->assign('title', __d('cake_d_c/users', 'Edit User'));
             <?= __d('cake_d_c/users', 'Active') ?>
         </label>
     </div>
-    <?= $this->element('crud_buttons', [
+    <?= $this->element('Uikit.crud_buttons', [
         'type' => 'form',
         'entity' => $user,
         'options' => [
