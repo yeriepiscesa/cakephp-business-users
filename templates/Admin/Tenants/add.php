@@ -62,7 +62,10 @@ $this->element('Uikit.page_header', ['title' => __('Add Tenant')]);
         </div>
     </div>
 
-    <?= $this->element('tenant_workspace_repeaters', ['tenant' => $tenant]) ?>
+    <?= $this->element('BusinessUsers.tenant_workspace_repeaters', [
+        'tenant' => $tenant,
+        'workspaceDeletions' => $workspaceDeletions ?? [],
+    ]) ?>
 
     <?= $this->element('Uikit.crud_buttons', ['type' => 'form', 'entity' => $tenant, 'options' => ['showDelete' => false]]) ?>
 <?= $this->Form->end() ?>

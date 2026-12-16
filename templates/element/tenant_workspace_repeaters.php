@@ -1,21 +1,32 @@
 <?php
-/** @var \Cake\View\View $this */
-/** @var \BusinessUsers\Model\Entity\Tenant $tenant */
+/**
+ * @var \App\View\AppView $this
+ * @var \BusinessUsers\Model\Entity\Tenant $tenant
+ * @var array<string, list<int|string>> $workspaceDeletions
+ */
 $this->Form->unlockField('groups');
 $this->Form->unlockField('roles');
 $this->Form->unlockField('groups_deleted');
 $this->Form->unlockField('roles_deleted');
+$fields = ['id', 'name', 'code', 'description', 'is_active', 'is_default', 'sort_order', 'level'];
+$defaults = [
+    'name' => '',
+    'code' => '',
+    'description' => '',
+    'is_active' => true,
+    'is_default' => false,
+    'sort_order' => 0,
+    'level' => 10,
+];
+
 foreach (['groups' => __('Groups'), 'roles' => __('Roles')] as $association => $heading):
     $isRole = $association === 'roles';
     $rows = [];
     foreach ($tenant->get($association) ?? [] as $entity) {
-        $row = array_intersect_key($entity->toArray(), array_flip([
-            'id', 'name', 'code', 'description', 'is_active', 'is_default', 'sort_order', 'level',
-        ]));
+        $row = $entity->extract(array_values(array_intersect($fields, $entity->getVisible())));
         $row['_errors'] = $entity->getErrors();
         $rows[] = $row;
     }
-    $defaults = ['name' => '', 'code' => '', 'description' => '', 'is_active' => true, 'is_default' => false, 'sort_order' => 0, 'level' => 10];
     $this->start('tenantRepeaterFields');
     ?>
     <div class="uk-card uk-card-default uk-padding-small" @invalid.capture="item.expanded = true; $nextTick(() => $event.target.focus())">
@@ -73,7 +84,17 @@ foreach (['groups' => __('Groups'), 'roles' => __('Roles')] as $association => $
     $this->assign('tenantRepeaterFields', '');
     ?>
     <section class="uk-margin-medium-top" aria-label="<?= h($heading) ?>">
-        <?= $this->element('Uikit.repeater', ['items' => $rows, 'defaults' => $defaults, 'itemTemplate' => $markup, 'heading' => $heading, 'expanded' => false, 'collapseControls' => true, 'removedName' => $association . '_deleted', 'removedIds' => $workspaceDeletions[$isRole ? 'Roles' : 'Groups'] ?? [], 'addLabel' => $isRole ? __('Add role') : __('Add group')]) ?>
+        <?= $this->element('Uikit.repeater', [
+            'items' => $rows,
+            'defaults' => $defaults,
+            'itemTemplate' => $markup,
+            'heading' => $heading,
+            'expanded' => false,
+            'collapseControls' => true,
+            'removedName' => $association . '_deleted',
+            'removedIds' => $workspaceDeletions[$isRole ? 'Roles' : 'Groups'] ?? [],
+            'addLabel' => $isRole ? __('Add role') : __('Add group'),
+        ]) ?>
     </section>
 <?php endforeach; ?>
 <noscript><p class="uk-text-danger"><?= h(__('JavaScript is required to edit groups and roles.')) ?></p></noscript>
