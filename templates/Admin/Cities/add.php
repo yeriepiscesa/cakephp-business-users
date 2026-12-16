@@ -11,24 +11,7 @@ $this->assign('title', __('Add City'));
 ?>
 
 <?= $this->Form->create($city, ['class' => 'uk-form-stacked']) ?>
-    <div class="uk-margin">
-        <label class="uk-form-label" for="state-id-select"><?= __('State') ?></label>
-        <div class="uk-form-controls">
-            <?= $this->Form->select('state_id', [], [
-                'label' => false,
-                'id' => 'state-id-select',
-                'placeholder' => __('Select a state'),
-                'data-lookup-url' => $this->Url->build([
-                    'plugin' => 'BusinessUsers',
-                    'prefix' => 'Admin',
-                    'controller' => 'States',
-                    'action' => 'lookup',
-                ]),
-                'data-label-fields' => 'name,country.nicename,country.iso',
-                'data-search-field' => 'name',
-            ]) ?>
-        </div>
-    </div>
+    <?= $this->element('BusinessUsers.city_location_fields') ?>
     <div class="uk-margin">
         <label class="uk-form-label" for="name"><?= __('Name') ?></label>
         <div class="uk-form-controls">

@@ -4,7 +4,9 @@ declare(strict_types=1);
 namespace BusinessUsers\Controller\Admin;
 
 use BusinessUsers\Controller\CrudController;
+use BusinessUsers\Model\Entity\City;
 use Cake\Event\EventInterface;
+use Crud\Event\Subject;
 
 class CitiesController extends CrudController
 {
@@ -17,6 +19,32 @@ class CitiesController extends CrudController
         parent::initialize();
         $this->Crud->action('Lookup')->setConfig('findMethod', 'lookup');
         $this->lookupView = 'tom_select';
+
+        $request = $this->getRequest();
+        if (in_array($request->getParam('action'), ['add', 'edit'], true) && !$request->getParam('_ext')) {
+            $this->Crud->on('beforeRender', function (EventInterface $event) use ($request): void {
+                $subject = $event->getSubject();
+                assert($subject instanceof Subject);
+                $city = $subject->get('entity');
+                assert($city instanceof City);
+                $state = $city->get('state');
+                $country = $state?->country;
+
+                if (!$request->is('get')) {
+                    $countryId = filter_var($request->getData('country_id'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+                    $stateId = filter_var($request->getData('state_id'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+                    $country = $countryId
+                        ? $this->fetchTable('BusinessUsers.Countries')->find()->where(['id' => $countryId])->first()
+                        : null;
+                    $state = $country && $stateId
+                        ? $this->fetchTable('BusinessUsers.States')->find()
+                            ->where(['id' => $stateId, 'country_id' => $countryId])->first()
+                        : null;
+                }
+
+                $this->set(['selectedCountry' => $country, 'selectedState' => $state]);
+            });
+        }
     }
 
     public function index()
