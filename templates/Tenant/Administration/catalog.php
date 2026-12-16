@@ -31,4 +31,4 @@ echo $this->element('Uikit.page_header', [
         </table>
     </div>
 </div>
-<?= $this->element('BusinessUsers.tenant_pagination', ['results' => $records]) ?>
+<?= $this->element('Uikit.prev_next_paginator', ['results' => $records]) ?>

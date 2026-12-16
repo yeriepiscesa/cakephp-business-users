@@ -32,4 +32,4 @@
         </table>
     </div>
 </div>
-<?= $this->element('BusinessUsers.tenant_pagination', ['results' => $memberships]) ?>
+<?= $this->element('Uikit.prev_next_paginator', ['results' => $memberships]) ?>
