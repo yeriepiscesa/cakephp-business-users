@@ -32,4 +32,4 @@
         </table>
     </div>
 </div>
-<?= $this->element('tenant_pagination', ['results' => $memberships]) ?>
+<?= $this->element('BusinessUsers.tenant_pagination', ['results' => $memberships]) ?>
