@@ -69,7 +69,7 @@ foreach (['groups' => __('Groups'), 'roles' => __('Roles')] as $association => $
             <?php foreach (['is_active' => __('Active'), 'is_default' => __('Default')] as $field => $label): ?>
             <div>
                 <input type="hidden" :name="`<?= h($association) ?>[${index}][<?= h($field) ?>]`" :value="item.data.<?= h($field) ?> ? '1' : '0'">
-                <label><input class="uk-checkbox" type="checkbox" x-model="item.data.<?= h($field) ?>"> <?= h($label) ?></label>
+                <label><input class="uk-checkbox uk-margin-small-right" type="checkbox" x-model="item.data.<?= h($field) ?>"> <?= h($label) ?></label>
             </div>
             <?php endforeach; ?>
         </div>

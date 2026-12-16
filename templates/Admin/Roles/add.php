@@ -59,8 +59,8 @@ $this->element('Uikit.page_header', ['title' => __('Add Role')]);
         </div>
         <div class="uk-width-1-1">
             <div class="uk-margin">
-                <?= $this->Form->control('is_active', ['type' => 'checkbox', 'label' => __('Active'), 'checked' => true]) ?>
-                <?= $this->Form->control('is_default', ['type' => 'checkbox', 'label' => __('Default role')]) ?>
+                <?= $this->element('BusinessUsers.checkbox', ['field' => 'is_active', 'label' => __('Active'), 'options' => ['checked' => true]]) ?>
+                <?= $this->element('BusinessUsers.checkbox', ['field' => 'is_default', 'label' => __('Default role')]) ?>
             </div>
         </div>
         <div class="uk-width-1-1">

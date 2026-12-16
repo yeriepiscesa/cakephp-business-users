@@ -35,7 +35,7 @@ $this->element('Uikit.page_header', ['title' => __('Edit Module')]);
         </div>
         <div class="uk-width-1-2@m">
             <div class="uk-margin uk-margin-top">
-                <?= $this->Form->control('is_active', ['type' => 'checkbox', 'label' => __('Active')]) ?>
+                <?= $this->element('BusinessUsers.checkbox', ['field' => 'is_active', 'label' => __('Active')]) ?>
             </div>
         </div>
         <div class="uk-width-1-1">

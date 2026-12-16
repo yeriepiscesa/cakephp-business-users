@@ -56,10 +56,7 @@ $user = ${$tableAlias};
     </div>
 
     <div class="uk-margin">
-        <label>
-            <?= $this->Form->control('active', ['label' => false, 'class' => 'uk-checkbox', 'type' => 'checkbox']) ?>
-            <?= __d('cake_d_c/users', 'Active') ?>
-        </label>
+        <?= $this->element('BusinessUsers.checkbox', ['field' => 'active', 'label' => __d('cake_d_c/users', 'Active')]) ?>
     </div>
 
     <?= $this->element('Uikit.crud_buttons', [
