@@ -17,7 +17,7 @@ $this->assign('title', __('Add State'));
             <?= $this->Form->select('country_id', [], [
                 'label' => false,
                 'id' => 'country-id-select',
-                'placeholder' => __('Select a country'),
+                'placeholder' => __('Select Country'),
                 'data-lookup-url' => $this->Url->build([
                     'plugin' => 'BusinessUsers',
                     'prefix' => 'Admin',
@@ -26,6 +26,7 @@ $this->assign('title', __('Add State'));
                 ]),
                 'data-label-fields' => 'nicename,iso',
                 'data-search-field' => 'nicename',
+                'data-lookup-paginated' => true,
             ]) ?>
         </div>
     </div>

@@ -23,7 +23,7 @@ $countryLabel = $state->country
             ], [
                 'label' => false,
                 'id' => 'country-id-select',
-                'placeholder' => __('Select a country'),
+                'placeholder' => __('Select Country'),
                 'data-lookup-url' => $this->Url->build([
                     'plugin' => 'BusinessUsers',
                     'prefix' => 'Admin',
@@ -32,6 +32,7 @@ $countryLabel = $state->country
                 ]),
                 'data-label-fields' => 'nicename,iso',
                 'data-search-field' => 'nicename',
+                'data-lookup-paginated' => true,
             ]) ?>
         </div>
     </div>
