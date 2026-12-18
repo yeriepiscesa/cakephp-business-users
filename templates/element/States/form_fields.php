@@ -4,10 +4,10 @@
  * @var \BusinessUsers\Model\Entity\Country|null $selectedCountry
  */
 
-$countryOptions = $selectedCountry ? ['current' => [
-    'value' => $selectedCountry->id,
-    'text' => implode(', ', array_filter([$selectedCountry->nicename, $selectedCountry->iso])),
-]] : [];
+$countryLabel = $selectedCountry
+    ? implode(', ', array_filter([$selectedCountry->nicename, $selectedCountry->iso]))
+    : '';
+$countryOptions = $selectedCountry ? [$selectedCountry->id => $countryLabel] : [];
 ?>
 <div class="uk-margin">
     <label class="uk-form-label" for="country-id-select"><?= __('Country') ?></label>
@@ -22,7 +22,6 @@ $countryOptions = $selectedCountry ? ['current' => [
                 'action' => 'lookup',
             ]),
             'data-label-fields' => 'nicename,iso',
-            'data-search-field' => 'nicename',
             'data-lookup-paginated' => true,
         ]) ?>
         <?= $this->Form->error('country_id') ?>

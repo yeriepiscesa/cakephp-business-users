@@ -30,6 +30,7 @@ $this->element('Uikit.page_header', ['title' => __('Edit Tenant User')]);
                 <label class="uk-form-label" for="user-id"><?= __('User ID') ?> <span class="uk-text-muted"><?= __('(UUID)') ?></span></label>
                 <div class="uk-form-controls">
                     <?= $this->Form->control('user_id', ['type' => 'select', 'label' => false, 'class' => 'uk-select', 'data-tom-select' => '1', 'required' => true, 'empty' => __('-- Select User --')]) ?>
+                    <?= $this->Form->error('user_id') ?>
                 </div>
             </div>
         </div>

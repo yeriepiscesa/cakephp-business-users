@@ -25,7 +25,7 @@ echo $this->element('Uikit.table_controls', ['defaultLimit' => 25, 'filters' => 
         'type' => 'select', 'label' => __('Country'), 'multiple' => true, 'class' => 'uk-select',
         'options' => $selectedCountries, 'value' => array_keys($selectedCountries), 'data-placeholder' => __('Search countries'),
         'data-lookup-url' => $this->Url->build(['plugin' => 'BusinessUsers', 'prefix' => 'Admin', 'controller' => 'Countries', 'action' => 'lookup']),
-        'data-label-fields' => 'nicename,iso', 'data-search-field' => 'nicename', 'data-clearable' => 'true',
+        'data-label-fields' => 'nicename,iso', 'data-lookup-paginated' => true, 'data-clearable' => 'true',
     ],
 ]]);
 ?>

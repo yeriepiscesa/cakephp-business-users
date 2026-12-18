@@ -5,14 +5,19 @@
  * @var \BusinessUsers\Model\Entity\State|null $selectedState
  */
 
-$countryOptions = $selectedCountry ? ['current' => [
-    'value' => $selectedCountry->id,
-    'text' => implode(', ', array_filter([$selectedCountry->nicename, $selectedCountry->iso])),
-]] : [];
-$stateOptions = $selectedState ? ['current' => [
-    'value' => $selectedState->id,
-    'text' => $selectedState->name,
-]] : [];
+$countryLabel = $selectedCountry
+    ? implode(', ', array_filter([$selectedCountry->nicename, $selectedCountry->iso]))
+    : '';
+$countryOptions = $selectedCountry ? [$selectedCountry->id => $countryLabel] : [];
+
+$stateLabel = $selectedState
+    ? implode(', ', array_filter([
+        $selectedState->name,
+        $selectedState->country?->nicename,
+        $selectedState->country?->iso,
+    ]))
+    : '';
+$stateOptions = $selectedState ? [$selectedState->id => $stateLabel] : [];
 ?>
 <div class="uk-margin">
     <label class="uk-form-label" for="country-id-select"><?= __('Country') ?></label>
@@ -31,6 +36,7 @@ $stateOptions = $selectedState ? ['current' => [
             'data-label-fields' => 'nicename,iso',
             'data-lookup-paginated' => true,
         ]) ?>
+        <?= $this->Form->error('country_id') ?>
     </div>
 </div>
 <div class="uk-margin">
@@ -47,6 +53,7 @@ $stateOptions = $selectedState ? ['current' => [
                 'controller' => 'States',
                 'action' => 'lookup',
             ]),
+            'data-label-fields' => 'name,country.nicename,country.iso',
             'data-lookup-paginated' => true,
             'data-lookup-parent' => 'country-id-select',
             'data-lookup-parent-param' => 'country_id',
