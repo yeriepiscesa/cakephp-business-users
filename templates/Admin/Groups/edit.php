@@ -2,8 +2,11 @@
 /**
  * @var \App\View\AppView $this
  * @var \BusinessUsers\Model\Entity\Group $group
- * @var array $tenants List options for Tenant select
+ * @var \BusinessUsers\Model\Entity\Tenant|null $selectedTenant
  */
+
+$this->set('devScripts', ['resources/js/admin/lookup-select.js']);
+$this->set('prodScripts', ['admin/lookup-select.js']);
 
 $this->element('Uikit.page_header', ['title' => __('Edit Group')]);
 ?>
@@ -11,19 +14,7 @@ $this->element('Uikit.page_header', ['title' => __('Edit Group')]);
 <?= $this->Form->create($group, ['class' => 'uk-form-stacked']) ?>
 <div class="uk-grid-small" uk-grid>
         <div class="uk-width-1-2@m">
-            <div class="uk-margin">
-                <label class="uk-form-label"><?= __('Tenant') ?></label>
-                <div class="uk-form-controls">
-                    <?= $this->Form->control('business_users_tenant_id', [
-                        'type' => 'select',
-                        'label' => false,
-                        'class' => 'uk-select',
-                        'options' => $tenants,
-                        'empty' => __('-- Select Tenant --'),
-                        'required' => true,
-                    ]) ?>
-                </div>
-            </div>
+            <?= $this->element('BusinessUsers.lookup_selects/tenant_id', ['selectedTenant' => $selectedTenant ?? $group->tenant ?? null]) ?>
         </div>
         <div class="uk-width-1-2@m">
             <div class="uk-margin">

@@ -2,8 +2,12 @@
 /**
  * @var \App\View\AppView $this
  * @var \BusinessUsers\Model\Entity\TenantUser $tenantUser
- * @var array $tenants List options for Tenant select
+ * @var \BusinessUsers\Model\Entity\Tenant|null $selectedTenant
+ * @var \CakeDC\Users\Model\Entity\User|null $selectedUser
  */
+
+$this->set('devScripts', ['resources/js/admin/lookup-select.js']);
+$this->set('prodScripts', ['admin/lookup-select.js']);
 
 $this->element('Uikit.page_header', ['title' => __('Edit Tenant User')]);
 ?>
@@ -11,28 +15,10 @@ $this->element('Uikit.page_header', ['title' => __('Edit Tenant User')]);
 <?= $this->Form->create($tenantUser, ['class' => 'uk-form-stacked']) ?>
 <div class="uk-grid-small" uk-grid>
         <div class="uk-width-1-2@m">
-            <div class="uk-margin">
-                <label class="uk-form-label"><?= __('Tenant') ?></label>
-                <div class="uk-form-controls">
-                    <?= $this->Form->control('business_users_tenant_id', [
-                        'type' => 'select',
-                        'label' => false,
-                        'class' => 'uk-select',
-                        'options' => $tenants,
-                        'empty' => __('-- Select Tenant --'),
-                        'required' => true,
-                    ]) ?>
-                </div>
-            </div>
+            <?= $this->element('BusinessUsers.lookup_selects/tenant_id', ['selectedTenant' => $selectedTenant ?? $tenantUser->tenant ?? null]) ?>
         </div>
         <div class="uk-width-1-2@m">
-            <div class="uk-margin">
-                <label class="uk-form-label" for="user-id"><?= __('User ID') ?> <span class="uk-text-muted"><?= __('(UUID)') ?></span></label>
-                <div class="uk-form-controls">
-                    <?= $this->Form->control('user_id', ['type' => 'select', 'label' => false, 'class' => 'uk-select', 'data-tom-select' => '1', 'required' => true, 'empty' => __('-- Select User --')]) ?>
-                    <?= $this->Form->error('user_id') ?>
-                </div>
-            </div>
+            <?= $this->element('BusinessUsers.lookup_selects/user_id', ['selectedUser' => $selectedUser ?? $tenantUser->user ?? null]) ?>
         </div>
         <div class="uk-width-1-2@m">
             <div class="uk-margin">

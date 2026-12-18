@@ -65,6 +65,7 @@ return static function (RouteBuilder $routes): void {
             '/states' => 'States',
             '/tenants' => 'Tenants',
             '/tenant-users' => 'TenantUsers',
+            '/user-lookups' => 'UserLookups',
         ];
         foreach ($controllers as $path => $controller) {
             $builder->scope($path, ['controller' => $controller], function (RouteBuilder $crud) use ($id): void {

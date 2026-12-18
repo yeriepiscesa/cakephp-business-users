@@ -11,6 +11,15 @@ class TenantsController extends CrudController
 {
     protected ?string $defaultTable = 'BusinessUsers.Tenants';
 
+    protected int $limitPerLookup = 50;
+
+    public function initialize(): void
+    {
+        parent::initialize();
+        $this->Crud->action('Lookup')->setConfig('findMethod', 'lookup');
+        $this->lookupView = 'tom_select';
+    }
+
     public function add()
     {
         $this->configureWorkspaceForm(null);

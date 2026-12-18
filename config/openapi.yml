@@ -111,6 +111,33 @@ paths:
       responses:
         '200': {$ref: '#/components/responses/GeoLookup'}
         '403': {$ref: '#/components/responses/Forbidden'}
+  /admin/business-users/user-lookups/lookup:
+    get:
+      tags: [Admin lookups]
+      summary: Look up users for tenant membership
+      description: Lists application users by email with a default page size of 50. Use pagination.more to request additional pages.
+      parameters: [{$ref: '#/components/parameters/Page'}, {$ref: '#/components/parameters/Search'}]
+      responses:
+        '200': {$ref: '#/components/responses/GeoLookup'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /admin/business-users/tenants/lookup:
+    get:
+      tags: [Admin lookups]
+      summary: Look up tenants
+      description: Lists tenants by name with a default page size of 50.
+      parameters: [{$ref: '#/components/parameters/Page'}, {$ref: '#/components/parameters/Search'}]
+      responses:
+        '200': {$ref: '#/components/responses/GeoLookup'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /admin/business-users/modules/lookup:
+    get:
+      tags: [Admin lookups]
+      summary: Look up modules
+      description: Lists modules by name with a default page size of 50.
+      parameters: [{$ref: '#/components/parameters/Page'}, {$ref: '#/components/parameters/Search'}]
+      responses:
+        '200': {$ref: '#/components/responses/GeoLookup'}
+        '403': {$ref: '#/components/responses/Forbidden'}
   /admin/business-users/cities/lookup:
     get:
       tags: [Admin lookups]
@@ -227,6 +254,7 @@ paths:
   /admin/business-users/tenants/delete/{id}.{format}: *apiDelete
   /admin/business-users/tenant-users.{format}: *apiIndex
   /admin/business-users/tenant-users/lookup.{format}: *apiLookup
+  /admin/business-users/user-lookups/lookup.{format}: *apiLookup
   /admin/business-users/tenant-users/view/{id}.{format}: *apiView
   /admin/business-users/tenant-users/add.{format}: *apiAdd
   /admin/business-users/tenant-users/edit/{id}.{format}: *apiEdit

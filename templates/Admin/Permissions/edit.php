@@ -2,8 +2,11 @@
 /**
  * @var \App\View\AppView $this
  * @var \BusinessUsers\Model\Entity\Permission $permission
- * @var array $modules List options for Module select
+ * @var \BusinessUsers\Model\Entity\Module|null $selectedModule
  */
+
+$this->set('devScripts', ['resources/js/admin/lookup-select.js']);
+$this->set('prodScripts', ['admin/lookup-select.js']);
 
 $this->element('Uikit.page_header', ['title' => __('Edit Permission')]);
 ?>
@@ -11,19 +14,7 @@ $this->element('Uikit.page_header', ['title' => __('Edit Permission')]);
 <?= $this->Form->create($permission, ['class' => 'uk-form-stacked']) ?>
 <div class="uk-grid-small" uk-grid>
         <div class="uk-width-1-2@m">
-            <div class="uk-margin">
-                <label class="uk-form-label"><?= __('Module') ?></label>
-                <div class="uk-form-controls">
-                    <?= $this->Form->control('business_users_module_id', [
-                        'type' => 'select',
-                        'label' => false,
-                        'class' => 'uk-select',
-                        'options' => $modules,
-                        'empty' => __('-- Select Module --'),
-                        'required' => true,
-                    ]) ?>
-                </div>
-            </div>
+            <?= $this->element('BusinessUsers.lookup_selects/module_id', ['selectedModule' => $selectedModule ?? $permission->module ?? null]) ?>
         </div>
         <div class="uk-width-1-2@m">
             <div class="uk-margin">

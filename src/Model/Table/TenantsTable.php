@@ -189,4 +189,10 @@ class TenantsTable extends Table
 
         return $rules;
     }
+
+    public function findLookup(SelectQuery $query): SelectQuery
+    {
+        return $query->select(['id', 'name', 'code'])
+            ->orderBy(['Tenants.name' => 'ASC', 'Tenants.id' => 'ASC']);
+    }
 }

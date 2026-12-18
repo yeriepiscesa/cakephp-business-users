@@ -7,6 +7,7 @@ use ArrayObject;
 use Cake\Core\Configure;
 use Cake\Datasource\EntityInterface;
 use Cake\Event\EventInterface;
+use Cake\ORM\Query\SelectQuery;
 use Cake\Validation\Validator;
 use CakeDC\Users\Model\Table\UsersTable as CakeDCUsersTable;
 
@@ -26,6 +27,25 @@ class UsersTable extends CakeDCUsersTable
         $this->setEntityClass(\CakeDC\Users\Model\Entity\User::class);
         $this->setDisplayField('email');
         $this->isValidateEmail = (bool)Configure::read('Users.Email.required', true);
+
+        $this->addBehavior('Search.Search');
+        /** @var \Search\Model\Behavior\SearchBehavior $searchBehavior */
+        $searchBehavior = $this->getBehavior('Search');
+        $searchBehavior->searchManager()
+            ->add('search', 'Search.Like', [
+                'before' => true,
+                'after' => true,
+                'fieldMode' => 'OR',
+                'comparison' => 'LIKE',
+                'wildcardMode' => 'both',
+                'fields' => ['email', 'username', 'first_name', 'last_name'],
+            ]);
+    }
+
+    public function findLookup(SelectQuery $query): SelectQuery
+    {
+        return $query->select(['id', 'email', 'first_name', 'last_name', 'username'])
+            ->orderBy(['Users.email' => 'ASC', 'Users.id' => 'ASC']);
     }
 
     public function validationDefault(Validator $validator): Validator
